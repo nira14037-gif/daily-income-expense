@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7667d8">
+<meta name="description" content="แอปบันทึกรายรับรายจ่ายประจำวัน ใช้งานง่ายและเก็บข้อมูลในเครื่อง">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="บัญชีของฉัน">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>บัญชีของฉัน | รายรับรายจ่าย</title>
+<style>
+:root{--purple:#796bd7;--purple2:#a99ff2;--ink:#302d43;--muted:#89859d;--bg:#faf8ff;--green:#279b70;--red:#df7184;--line:#f0edf7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh}
+header{padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:center}.brand h1{letter-spacing:.1px}.sub{letter-spacing:.1px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;border-radius:17px;background:linear-gradient(145deg,#bcb3ff,#7869dc);display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 7px 17px #7667d844;border:3px solid #fff}
+h1{font-size:20px;margin:0;font-weight:800} .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.iconbtn{width:40px;height:40px;border-radius:14px;background:white;color:var(--purple);font-size:18px;box-shadow:0 2px 10px #24204b0b}
+main{padding:0 16px}.hero{background:linear-gradient(135deg,#8174df 0%,#a89cf0 100%);color:white;border-radius:27px;padding:21px;box-shadow:0 13px 28px #7667d82e;position:relative;overflow:hidden;border:1px solid #ffffff88}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-85px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 46px #ffffff08}
+.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.hero label{font-size:13px;opacity:.88}.month-select{background:#ffffff22;color:white;border:1px solid #ffffff55;border-radius:12px;padding:8px 10px;max-width:160px}
+.balance{font-size:32px;font-weight:800;letter-spacing:.2px;margin:9px 0 18px;position:relative;z-index:1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.stat{background:#ffffff20;border:1px solid #ffffff25;border-radius:17px;padding:12px}.stat .label{font-size:12px;opacity:.9}.stat .amount{font-size:18px;font-weight:750;margin-top:5px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.quick button{padding:15px;border-radius:20px;text-align:left;display:flex;align-items:center;gap:12px;font-weight:750;box-shadow:0 5px 15px #25204b0a;border:1px solid #ffffff;transition:transform .15s}.quick button:active{transform:scale(.98)}
+.quick .income{background:#e3f6ed;color:#21845b}.quick .expense{background:#ffeaed;color:#c34e63}
+.qicon{width:38px;height:38px;background:#ffffffb5;border-radius:13px;display:grid;place-items:center;font-size:21px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-head h2{font-size:16px;margin:0}.textbtn{background:none;color:var(--purple);font-size:13px;font-weight:700}
+.panel{background:white;border-radius:22px;padding:15px;box-shadow:0 5px 18px #4c3b8510;border:1px solid #f1eef9}
+.filters{display:flex;gap:8px;margin-bottom:12px}.filters select,.search{border:1px solid var(--line);background:#fbfbfe;border-radius:12px;padding:10px;color:var(--ink);min-width:0}.filters select{flex:1;font-size:13px}.search{width:100%;margin-bottom:10px;font-size:13px}
+.entry{display:flex;align-items:center;gap:11px;padding:13px 1px;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry-icon{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;flex-shrink:0;box-shadow:inset 0 0 0 1px #ffffffaa}.entry-icon span{filter:drop-shadow(0 1px 1px #ffffff88)}.entry-main{flex:1;min-width:0}.entry-title{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#38344e}.entry-meta{font-size:11px;color:var(--muted);margin-top:4px}.entry-amount{font-size:14px;font-weight:800;white-space:nowrap}.plus{color:var(--green)}.minus{color:var(--red)}.entry-actions{display:flex;gap:3px;margin-left:3px}.tiny{background:transparent;color:#aaa1c3;padding:5px;font-size:14px}
+.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}.empty .emoji{font-size:35px;margin-bottom:8px}
+.chart{display:flex;align-items:end;gap:8px;height:125px;padding:10px 2px 0}.barcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}.bar{width:min(25px,75%);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#a99ff2,#7667d8);min-height:3px}.barlabel{font-size:10px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdfefa;backdrop-filter:blur(15px);border-top:1px solid #eeeaf7;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}.bottom-inner{max-width:720px;margin:auto;display:flex;justify-content:space-around}.navitem{background:none;color:#aaa6ba;font-size:11px;display:grid;gap:3px;justify-items:center;min-width:60px}.navitem b{font-size:20px;font-weight:500}.navitem.active{color:var(--purple);font-weight:800}.navitem.active b{background:#f0edff;border-radius:12px;min-width:43px;padding:3px 10px}
+.modalback{position:fixed;inset:0;background:#19152e77;display:none;align-items:end;justify-content:center;z-index:10;padding:12px}.modalback.show{display:flex}.modal{background:white;width:min(100%,520px);border-radius:25px 25px 20px 20px;padding:20px;max-height:92vh;overflow:auto;box-shadow:0 15px 60px #17132b44}.modal h2{margin:0 0 16px;font-size:19px}.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}.type-switch button{padding:12px;border-radius:13px;background:#f4f3f9;color:#777}.type-switch button.selected.income{background:#def5e9;color:#21845b;font-weight:800}.type-switch button.selected.expense{background:#ffe7eb;color:#c34e63;font-weight:800}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:#77748b;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #e8e6ef;border-radius:13px;background:#fcfcfe;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}.amount-input{font-size:26px!important;font-weight:800;text-align:center}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save{width:100%;background:var(--purple);color:white;padding:15px;border-radius:15px;font-weight:800;margin-top:10px}.cancel{width:100%;background:#f3f2f8;color:#777;padding:13px;border-radius:14px;margin-top:8px}
+.page{display:none}.page.active{display:block}.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.summary-row:last-child{border:0}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toolbtn{background:#f3f1ff;color:#6558c0;border-radius:14px;padding:13px;font-weight:700;font-size:13px}.dangerbtn{background:#fff0f1;color:#c14f60}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(min-width:650px){main{padding:0 24px}header{padding-left:26px;padding-right:26px}.modalback{align-items:center}.modal{border-radius:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">฿</div><div><h1>บัญชีของฉัน</h1><div class="sub">บันทึกง่าย ใช้จ่ายสบายใจ ✨</div></div></div><button class="iconbtn" id="settingsBtn" aria-label="ตั้งค่า">⚙</button></header>
+<main>
+<section class="page active" id="homePage">
+<div class="hero">
+ <div class="hero-top"><label>ยอดคงเหลือสุทธิ</label><select class="month-select" id="monthFilter" aria-label="เลือกเดือน"></select></div>
+ <div class="balance" id="balance">฿0.00</div>
+ <div class="stats"><div class="stat"><div class="label">↗ รายรับ</div><div class="amount" id="incomeTotal">฿0.00</div></div><div class="stat"><div class="label">↘ รายจ่าย</div><div class="amount" id="expenseTotal">฿0.00</div></div></div>
+</div>
+<div class="quick"><button class="income" onclick="openForm('income')"><span class="qicon">＋</span><span>เพิ่มรายรับ<small style="display:block;font-size:11px;font-weight:500;opacity:.75">รับเงินเข้ากระเป๋า</small></span></button><button class="expense" onclick="openForm('expense')"><span class="qicon">－</span><span>เพิ่มรายจ่าย<small style="display:block;font-size:11px;font-weight:500;opacity:.75">บันทึกเงินที่จ่าย</small></span></button></div>
+<div class="section-head"><h2>ภาพรวมรายจ่าย 7 วัน</h2><span class="sub">ตามวันที่บันทึก</span></div><div class="panel"><div class="chart" id="weeklyChart"></div></div>
+<div class="section-head"><h2>รายการล่าสุด</h2><button class="textbtn" onclick="showPage('records')">ดูทั้งหมด →</button></div><div class="panel" id="recentList"></div>
+</section>
+<section class="page" id="recordsPage">
+<div class="section-head"><h2>รายการทั้งหมด</h2><button class="textbtn" onclick="openForm()">＋ เพิ่มรายการ</button></div>
+<div class="panel"><input class="search" id="searchInput" placeholder="ค้นหารายการ เช่น ค่าอาหาร..."><div class="filters"><select id="typeFilter"><option value="all">รายรับและรายจ่าย</option><option value="income">รายรับเท่านั้น</option><option value="expense">รายจ่ายเท่านั้น</option></select><select id="recordMonth"></select></div><div id="allList"></div></div>
+</section>
+<section class="page" id="reportPage">
+<div class="section-head"><h2>สรุปบัญชี</h2><span class="sub">รายเดือน</span></div><div class="panel"><div class="field"><label>เลือกเดือนที่ต้องการดู</label><select id="reportMonth"></select></div><div class="summary-row"><span>รายรับรวม</span><b class="plus" id="reportIncome">฿0.00</b></div><div class="summary-row"><span>รายจ่ายรวม</span><b class="minus" id="reportExpense">฿0.00</b></div><div class="summary-row"><span>คงเหลือ</span><b id="reportBalance">฿0.00</b></div><div class="section-head"><h2>สัดส่วนรายจ่าย</h2></div><div id="categoryReport"></div></div>
+</section>
+<section class="page" id="settingsPage">
+<div class="section-head"><h2>จัดการข้อมูล</h2></div><div class="panel"><div class="tools"><button class="toolbtn" onclick="exportJSON()">⬇ สำรองข้อมูล JSON</button><button class="toolbtn" onclick="document.getElementById('importFile').click()">⬆ นำเข้าข้อมูล</button><button class="toolbtn" onclick="exportCSV()">▤ ดาวน์โหลด CSV</button><button class="toolbtn" onclick="window.print()">▧ พิมพ์รายการ</button></div><input id="importFile" type="file" accept=".json,application/json" hidden><p class="hint">ข้อมูลจะถูกเก็บไว้ในอุปกรณ์นี้ ไม่ได้ส่งขึ้นอินเทอร์เน็ต กรุณาสำรองข้อมูลเป็นระยะ และนำเข้าไฟล์ JSON เมื่อต้องการย้ายเครื่อง</p><div class="section-head"><h2>ข้อมูลในแอป</h2></div><div class="summary-row"><span>จำนวนรายการทั้งหมด</span><b id="countRecords">0</b></div><button class="toolbtn dangerbtn" style="width:100%;margin-top:14px" onclick="clearAll()">ลบข้อมูลทั้งหมด</button></div>
+</section>
+</main>
+</div>
+<nav class="bottom"><div class="bottom-inner"><button class="navitem active" data-page="home"><b>⌂</b>หน้าหลัก</button><button class="navitem" data-page="records"><b>☷</b>รายการ</button><button class="navitem" data-page="report"><b>▥</b>สรุป</button><button class="navitem" data-page="settings"><b>⚙</b>ตั้งค่า</button></div></nav>
+<div class="modalback" id="modalBack"><div class="modal"><h2 id="formTitle">บันทึกรายการ</h2><div class="type-switch"><button id="incomeTab" class="selected income" onclick="setType('income')">＋ รายรับ</button><button id="expenseTab" onclick="setType('expense')">－ รายจ่าย</button></div>
+<form id="entryForm"><input type="hidden" id="entryId"><div class="field"><label>จำนวนเงิน (บาท) *</label><input class="amount-input" id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+<div class="field"><label>ชื่อรายการ *</label><input id="title" maxlength="70" placeholder="เช่น เงินเดือน, ค่าอาหาร, ค่าน้ำมัน" required></div>
+<div class="formrow"><div class="field"><label>หมวดหมู่</label><select id="category"></select></div><div class="field"><label>วันที่</label><input id="date" type="date" required></div></div>
+<div class="field"><label>รายละเอียดเพิ่มเติม (ไม่บังคับ)</label><textarea id="note" rows="2" maxlength="200" placeholder="จดบันทึกเพิ่มเติม..."></textarea></div><button class="save" type="submit">บันทึกรายการ</button><button class="cancel" type="button" onclick="closeForm()">ยกเลิก</button></form></div></div>
+<script>
+const KEY='daily-finance-v1';
+const cats={income:['เงินเดือน','ขายสินค้า','งานเสริม','ดอกเบี้ย/ปันผล','อื่น ๆ'],expense:['อาหาร','เดินทาง','ซื้อของ','บ้าน/ค่าน้ำค่าไฟ','สุขภาพ','การศึกษา','บันเทิง','หนี้สิน','อื่น ๆ']};
+const icons={'เงินเดือน':'💼','ขายสินค้า':'🛍️','งานเสริม':'🌟','ดอกเบี้ย/ปันผล':'🌱','อาหาร':'🍜','เดินทาง':'🚙','ซื้อของ':'🛍️','บ้าน/ค่าน้ำค่าไฟ':'🏡','สุขภาพ':'🩷','การศึกษา':'📚','บันเทิง':'🎀','หนี้สิน':'💳','อื่น ๆ':'🌷'};
+const iconColors={'เงินเดือน':['#eeeaff','#7664c8'],'ขายสินค้า':['#fff0e7','#d47a4b'],'งานเสริม':['#fff5d9','#b78a24'],'ดอกเบี้ย/ปันผล':['#e5f7ed','#32966a'],'อาหาร':['#fff0e7','#d47a4b'],'เดินทาง':['#e8f3ff','#4f8fc6'],'ซื้อของ':['#ffedf1','#cf7188'],'บ้าน/ค่าน้ำค่าไฟ':['#e9f5ff','#4e91bd'],'สุขภาพ':['#ffeaf0','#cb6f8b'],'การศึกษา':['#f0edff','#7664c8'],'บันเทิง':['#fff0f7','#bd70a0'],'หนี้สิน':['#fff0e7','#c17a55'],'อื่น ๆ':['#f5efff','#9275c5']};
+let entries=load(), currentType='expense';
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function money(n){return '฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function monthKey(d){return (d||'').slice(0,7)}
+function monthName(k){if(!k)return 'ทั้งหมด';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'})}
+function fmtDate(d){if(!d)return '';return new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}
+function sum(list,type){return list.filter(x=>!type||x.type===type).reduce((s,x)=>s+Number(x.amount),0)}
+function monthOptions(el,selected){let keys=[...new Set([monthKey(today()),...entries.map(x=>monthKey(x.date))])].filter(Boolean).sort().reverse();el.innerHTML='<option value="all">ทุกเดือน</option>'+keys.map(k=>`<option value="${k}">${monthName(k)}</option>`).join('');el.value=selected&&([...keys,'all'].includes(selected))?selected:monthKey(today())}
+function selectedMonth(){return $('monthFilter').value}
+function render(){
+ let m=selectedMonth(), list=entries.filter(x=>monthKey(x.date)===m), inc=sum(list,'income'),exp=sum(list,'expense');
+ $('balance').textContent=money(inc-exp);$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);
+ renderRecent();renderChart();renderAll();renderReport();$('countRecords').textContent=entries.length;
+}
+function row(x){let tone=iconColors[x.category]||['#f2efff','#8172d6'];return `<div class="entry"><div class="entry-icon" style="background:${tone[0]};color:${tone[1]}"><span>${icons[x.category]||'🧾'}</span></div><div class="entry-main"><div class="entry-title">${esc(x.title)}</div><div class="entry-meta">${fmtDate(x.date)} · ${esc(x.category)}${x.note?' · '+esc(x.note):''}</div></div><div class="entry-amount ${x.type==='income'?'plus':'minus'}">${x.type==='income'?'+':'−'}${money(x.amount)}</div><div class="entry-actions"><button class="tiny" onclick="editEntry('${x.id}')" aria-label="แก้ไข">✎</button><button class="tiny" onclick="deleteEntry('${x.id}')" aria-label="ลบ">×</button></div></div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderRecent(){let l=[...entries].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,5);$('recentList').innerHTML=l.length?l.map(row).join(''):'<div class="empty"><div class="emoji">🌷</div>ยังไม่มีรายการเลยค่ะ<br>เริ่มบันทึกรายรับหรือรายจ่ายกันนะ</div>'}
+function renderAll(){let m=$('recordMonth').value,t=$('typeFilter').value,q=$('searchInput').value.toLowerCase();let l=[...entries].filter(x=>(m==='all'||monthKey(x.date)===m)&&(t==='all'||x.type===t)&&(`${x.title} ${x.category} ${x.note||''}`).toLowerCase().includes(q)).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));$('allList').innerHTML=l.length?l.map(row).join(''):'<div class="empty">ไม่พบรายการที่ค้นหา</div>'}
+function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=todayFrom(d);days.push({key,label:d.toLocaleDateString('th-TH',{weekday:'short'}),v:sum(entries.filter(x=>x.date===key),'expense')})}let max=Math.max(1,...days.map(x=>x.v));$('weeklyChart').innerHTML=days.map(x=>`<div class="barcol"><div class="bar" title="${money(x.v)}" style="height:${Math.max(3,x.v/max*88)}px"></div><div class="barlabel">${x.label}</div></div>`).join('')}
+function todayFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function renderReport(){let m=$('reportMonth').value,l=entries.filter(x=>m==='all'||monthKey(x.date)===m),i=sum(l,'income'),e=sum(l,'expense');$('reportIncome').textContent=money(i);$('reportExpense').textContent=money(e);$('reportBalance').textContent=money(i-e);let catsum={};l.filter(x=>x.type==='expense').forEach(x=>catsum[x.category]=(catsum[x.category]||0)+Number(x.amount));let pairs=Object.entries(catsum).sort((a,b)=>b[1]-a[1]);$('categoryReport').innerHTML=pairs.length?pairs.map(([c,v])=>`<div class="summary-row"><span>${icons[c]||'📌'} ${esc(c)}</span><b>${money(v)} <small style="color:#999;font-weight:500">${e?Math.round(v/e*100):0}%</small></b></div>`).join(''):'<div class="empty">ยังไม่มีข้อมูลรายจ่ายในเดือนนี้</div>'}
+function refreshMonths(){let a=selectedMonth();monthOptions($('monthFilter'),a);monthOptions($('recordMonth'),'all');monthOptions($('reportMonth'),'all')}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(p+'Page').classList.add('active');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='records')renderAll();if(p==='report')renderReport()}
+document.querySelectorAll('.navitem').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function setType(t){currentType=t;$('incomeTab').classList.toggle('selected',t==='income');$('expenseTab').classList.toggle('selected',t==='expense');$('formTitle').textContent=t==='income'?'เพิ่มรายรับ':'เพิ่มรายจ่าย';let opts=cats[t];$('category').innerHTML=opts.map(c=>`<option>${c}</option>`).join('')}
+function openForm(t='expense',id=''){ $('entryForm').reset();$('entryId').value='';$('date').value=today();setType(t);if(id){let x=entries.find(x=>x.id===id);if(!x)return;$('entryId').value=x.id;$('amount').value=x.amount;$('title').value=x.title;$('date').value=x.date;$('note').value=x.note||'';setType(x.type);$('category').value=x.category;$('formTitle').textContent='แก้ไขรายการ'}$('modalBack').classList.add('show');setTimeout(()=>$('amount').focus(),150)}
+function closeForm(){$('modalBack').classList.remove('show')}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();let id=$('entryId').value;let obj={id:id||String(Date.now()),type:currentType,amount:Number($('amount').value),title:$('title').value.trim(),category:$('category').value,date:$('date').value,note:$('note').value.trim()};if(!obj.amount||obj.amount<=0||!obj.title||!obj.date)return;if(id){entries=entries.map(x=>x.id===id?obj:x)}else entries.push(obj);save();closeForm();refreshMonths();render()});
+function editEntry(id){let x=entries.find(x=>x.id===id);if(x)openForm(x.type,id)}
+function deleteEntry(id){if(confirm('ต้องการลบรายการนี้ใช่ไหม?')){entries=entries.filter(x=>x.id!==id);save();render()}}
+$('monthFilter').addEventListener('change',render);['recordMonth','typeFilter','searchInput'].forEach(id=>$(id).addEventListener('input',renderAll));$('reportMonth').addEventListener('change',renderReport);
+$('settingsBtn').onclick=()=>showPage('settings');
+function exportJSON(){let blob=new Blob([JSON.stringify({app:'daily-finance',version:1,entries},null,2)],{type:'application/json'});download(blob,'บัญชีรายรับรายจ่าย-backup.json')}
+function exportCSV(){let rows=[['วันที่','ประเภท','ชื่อรายการ','หมวดหมู่','จำนวนเงิน','รายละเอียด'],...entries.map(x=>[x.date,x.type==='income'?'รายรับ':'รายจ่าย',x.title,x.category,x.amount,x.note||''])];let csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'บัญชีรายรับรายจ่าย.csv')}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());let arr=Array.isArray(d)?d:d.entries;if(!Array.isArray(arr))throw Error();if(confirm('นำเข้าข้อมูล '+arr.length+' รายการ? ข้อมูลปัจจุบันจะถูกรวมกับข้อมูลที่นำเข้า')){let map=new Map(entries.map(x=>[x.id,x]));arr.forEach(x=>{if(x.id&&x.title&&x.date&&Number(x.amount)>0)map.set(x.id,x)});entries=[...map.values()];save();refreshMonths();render();alert('นำเข้าข้อมูลเรียบร้อย')} }catch(err){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์สำรอง JSON จากแอปนี้')}e.target.value=''});
+function clearAll(){if(confirm('ยืนยันลบข้อมูลทั้งหมด? แนะนำให้สำรอง JSON ก่อน ข้อมูลที่ลบจะกู้คืนไม่ได้')){entries=[];save();refreshMonths();render()}}
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeForm()});
+monthOptions($('monthFilter'),monthKey(today()));monthOptions($('recordMonth'),'all');monthOptions($('reportMonth'),'all');setType('expense');render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
