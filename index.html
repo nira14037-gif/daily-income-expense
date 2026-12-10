@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>บัญชีของฉัน | รายรับรายจ่าย</title>
 <style>
-:root{--purple:#796bd7;--purple2:#a99ff2;--ink:#302d43;--muted:#89859d;--bg:#faf8ff;--green:#279b70;--red:#df7184;--line:#f0edf7;--card:#fff}
+:root{--purple:#9272c8;--purple2:#bca2e7;--ink:#51413e;--muted:#a28e84;--bg:#fff7ed;--green:#438e72;--red:#bd6271;--line:#f3e5d7;--card:#fffaf3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .app{max-width:760px;margin:auto;min-height:100vh}
@@ -39,11 +39,38 @@ main{padding:0 16px}.hero{background:linear-gradient(135deg,#8174df 0%,#a89cf0 1
 .field{margin:12px 0}.field label{display:block;font-size:12px;color:#77748b;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #e8e6ef;border-radius:13px;background:#fcfcfe;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}.amount-input{font-size:26px!important;font-weight:800;text-align:center}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save{width:100%;background:var(--purple);color:white;padding:15px;border-radius:15px;font-weight:800;margin-top:10px}.cancel{width:100%;background:#f3f2f8;color:#777;padding:13px;border-radius:14px;margin-top:8px}
 .page{display:none}.page.active{display:block}.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.summary-row:last-child{border:0}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toolbtn{background:#f3f1ff;color:#6558c0;border-radius:14px;padding:13px;font-weight:700;font-size:13px}.dangerbtn{background:#fff0f1;color:#c14f60}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
 @media(min-width:650px){main{padding:0 24px}header{padding-left:26px;padding-right:26px}.modalback{align-items:center}.modal{border-radius:25px}}
+
+/* Cozy cat-inspired pastel theme, based on the supplied reference */
+body{background:linear-gradient(180deg,#fff2e5 0,#fff9f2 42%,#fbf7ff 100%);color:#51413e}
+header{padding-top:25px}.logo{background:linear-gradient(145deg,#f5d5d8,#eeb6be);color:#79515a;border:3px solid #fff;font-size:25px;box-shadow:0 6px 16px #d9aab044}
+.brand h1{color:#59464a}.sub{color:#a28b83}
+.hero{background:linear-gradient(135deg,#a78bd5 0%,#c7afe9 100%);border-radius:28px;box-shadow:0 12px 25px #9b83c52b}
+.hero:before{content:"🐱";position:absolute;right:17px;bottom:10px;font-size:42px;opacity:.23;transform:rotate(-10deg)}
+.month-select{background:#ffffff2b}
+.stat{background:#ffffff2b;border-radius:17px}
+.quick .income{background:#e6f5e9;color:#43866b}.quick .expense{background:#ffe5df;color:#b96764}
+.quick button{border-radius:21px}.qicon{border-radius:14px}
+.panel{background:#fffaf3;border:1px solid #f5e8dc;border-radius:23px;box-shadow:0 5px 18px #8b68520d}
+.section-head h2{color:#65504b}
+.entry{padding:12px 8px;border-bottom:0;margin:7px 0;border-radius:18px;background:#ffedcf}
+.entry:nth-child(even){background:#ffe0d3}.entry:nth-child(3n){background:#e1f5ee}
+.entry-icon{border-radius:15px;width:48px;height:48px;font-size:24px;box-shadow:none}
+.entry-title{color:#594743}.entry-meta{color:#9a8078}.entry-amount{font-size:15px}
+.entry-actions .tiny{color:#9d807d}
+.bottom{background:#fffaf3ed;border-top:1px solid #f1e4d8}.navitem.active{color:#9b78c8}.navitem.active b{background:#f0e8fb}
+.iconbtn{background:#fffaf3;color:#9b78c8;box-shadow:0 2px 10px #5d45320c}
+.modal{background:#fffaf3}.field input,.field select,.field textarea{background:#fffdf9;border-color:#f0e3d8}
+.save{background:linear-gradient(135deg,#a88bd6,#9272c8)}
+.day-group{margin:14px 0 7px;display:flex;align-items:center;gap:8px;color:#9a665e;font-size:13px;font-weight:800}
+.day-group:before{content:"";width:5px;height:20px;border-radius:8px;background:#d27e88}.day-group span{background:#f7d9d5;padding:4px 10px;border-radius:9px}.day-totals{margin-left:auto;color:#9b716d;font-weight:700;font-size:12px}
+.time-tag{display:inline-block;margin-right:5px;color:#9a8178}
+@media print{body{background:white}.bottom,.quick,.entry-actions{display:none!important}.panel{box-shadow:none}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">฿</div><div><h1>บัญชีของฉัน</h1><div class="sub">บันทึกง่าย ใช้จ่ายสบายใจ ✨</div></div></div><button class="iconbtn" id="settingsBtn" aria-label="ตั้งค่า">⚙</button></header>
+<header><div class="brand"><div class="logo">🐱</div><div><h1>บัญชีของฉัน</h1><div class="sub">บันทึกง่าย ใช้จ่ายสบายใจ ✨</div></div></div><button class="iconbtn" id="settingsBtn" aria-label="ตั้งค่า">⚙</button></header>
 <main>
 <section class="page active" id="homePage">
 <div class="hero">
@@ -72,7 +99,7 @@ main{padding:0 16px}.hero{background:linear-gradient(135deg,#8174df 0%,#a89cf0 1
 <form id="entryForm"><input type="hidden" id="entryId"><div class="field"><label>จำนวนเงิน (บาท) *</label><input class="amount-input" id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
 <div class="field"><label>ชื่อรายการ *</label><input id="title" maxlength="70" placeholder="เช่น เงินเดือน, ค่าอาหาร, ค่าน้ำมัน" required></div>
 <div class="formrow"><div class="field"><label>หมวดหมู่</label><select id="category"></select></div><div class="field"><label>วันที่</label><input id="date" type="date" required></div></div>
-<div class="field"><label>รายละเอียดเพิ่มเติม (ไม่บังคับ)</label><textarea id="note" rows="2" maxlength="200" placeholder="จดบันทึกเพิ่มเติม..."></textarea></div><button class="save" type="submit">บันทึกรายการ</button><button class="cancel" type="button" onclick="closeForm()">ยกเลิก</button></form></div></div>
+<div class="field"><label>เวลา</label><input id="time" type="time"></div><div class="field"><label>รายละเอียดเพิ่มเติม (ไม่บังคับ)</label><textarea id="note" rows="2" maxlength="200" placeholder="จดบันทึกเพิ่มเติม..."></textarea></div><button class="save" type="submit">บันทึกรายการ</button><button class="cancel" type="button" onclick="closeForm()">ยกเลิก</button></form></div></div>
 <script>
 const KEY='daily-finance-v1';
 const cats={income:['เงินเดือน','ขายสินค้า','งานเสริม','ดอกเบี้ย/ปันผล','อื่น ๆ'],expense:['อาหาร','เดินทาง','ซื้อของ','บ้าน/ค่าน้ำค่าไฟ','สุขภาพ','การศึกษา','บันเทิง','หนี้สิน','อื่น ๆ']};
@@ -87,6 +114,7 @@ function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1)
 function monthKey(d){return (d||'').slice(0,7)}
 function monthName(k){if(!k)return 'ทั้งหมด';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'})}
 function fmtDate(d){if(!d)return '';return new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}
+function fmtTime(t){return t||'ไม่ระบุเวลา'}
 function sum(list,type){return list.filter(x=>!type||x.type===type).reduce((s,x)=>s+Number(x.amount),0)}
 function monthOptions(el,selected){let keys=[...new Set([monthKey(today()),...entries.map(x=>monthKey(x.date))])].filter(Boolean).sort().reverse();el.innerHTML='<option value="all">ทุกเดือน</option>'+keys.map(k=>`<option value="${k}">${monthName(k)}</option>`).join('');el.value=selected&&([...keys,'all'].includes(selected))?selected:monthKey(today())}
 function selectedMonth(){return $('monthFilter').value}
@@ -95,10 +123,10 @@ function render(){
  $('balance').textContent=money(inc-exp);$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);
  renderRecent();renderChart();renderAll();renderReport();$('countRecords').textContent=entries.length;
 }
-function row(x){let tone=iconColors[x.category]||['#f2efff','#8172d6'];return `<div class="entry"><div class="entry-icon" style="background:${tone[0]};color:${tone[1]}"><span>${icons[x.category]||'🧾'}</span></div><div class="entry-main"><div class="entry-title">${esc(x.title)}</div><div class="entry-meta">${fmtDate(x.date)} · ${esc(x.category)}${x.note?' · '+esc(x.note):''}</div></div><div class="entry-amount ${x.type==='income'?'plus':'minus'}">${x.type==='income'?'+':'−'}${money(x.amount)}</div><div class="entry-actions"><button class="tiny" onclick="editEntry('${x.id}')" aria-label="แก้ไข">✎</button><button class="tiny" onclick="deleteEntry('${x.id}')" aria-label="ลบ">×</button></div></div>`}
+function row(x){let tone=iconColors[x.category]||['#f2efff','#8172d6'];return `<div class="entry"><div class="entry-icon" style="background:${tone[0]};color:${tone[1]}"><span>${icons[x.category]||'🧾'}</span></div><div class="entry-main"><div class="entry-title">${esc(x.title)}</div><div class="entry-meta"><span class="time-tag">${fmtTime(x.time)}</span> · ${esc(x.category)}${x.note?' · '+esc(x.note):''}</div></div><div class="entry-amount ${x.type==='income'?'plus':'minus'}">${x.type==='income'?'+':'−'}${money(x.amount)}</div><div class="entry-actions"><button class="tiny" onclick="editEntry('${x.id}')" aria-label="แก้ไข">✎</button><button class="tiny" onclick="deleteEntry('${x.id}')" aria-label="ลบ">×</button></div></div>`}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderRecent(){let l=[...entries].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,5);$('recentList').innerHTML=l.length?l.map(row).join(''):'<div class="empty"><div class="emoji">🌷</div>ยังไม่มีรายการเลยค่ะ<br>เริ่มบันทึกรายรับหรือรายจ่ายกันนะ</div>'}
-function renderAll(){let m=$('recordMonth').value,t=$('typeFilter').value,q=$('searchInput').value.toLowerCase();let l=[...entries].filter(x=>(m==='all'||monthKey(x.date)===m)&&(t==='all'||x.type===t)&&(`${x.title} ${x.category} ${x.note||''}`).toLowerCase().includes(q)).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));$('allList').innerHTML=l.length?l.map(row).join(''):'<div class="empty">ไม่พบรายการที่ค้นหา</div>'}
+function renderAll(){let m=$('recordMonth').value,t=$('typeFilter').value,q=$('searchInput').value.toLowerCase();let l=[...entries].filter(x=>(m==='all'||monthKey(x.date)===m)&&(t==='all'||x.type===t)&&(`${x.title} ${x.category} ${x.note||''}`).toLowerCase().includes(q)).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));if(!l.length){$('allList').innerHTML='<div class="empty">ไม่พบรายการที่ค้นหา</div>';return}let groups={};l.forEach(x=>(groups[x.date]??=[]).push(x));$('allList').innerHTML=Object.entries(groups).map(([d,items])=>{let inc=sum(items,'income'),exp=sum(items,'expense');return `<div class="day-group"><span>${fmtDate(d)}</span><small class="day-totals">+${money(inc)}　−${money(exp)}</small></div>${items.map(row).join('')}`}).join('')}
 function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=todayFrom(d);days.push({key,label:d.toLocaleDateString('th-TH',{weekday:'short'}),v:sum(entries.filter(x=>x.date===key),'expense')})}let max=Math.max(1,...days.map(x=>x.v));$('weeklyChart').innerHTML=days.map(x=>`<div class="barcol"><div class="bar" title="${money(x.v)}" style="height:${Math.max(3,x.v/max*88)}px"></div><div class="barlabel">${x.label}</div></div>`).join('')}
 function todayFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function renderReport(){let m=$('reportMonth').value,l=entries.filter(x=>m==='all'||monthKey(x.date)===m),i=sum(l,'income'),e=sum(l,'expense');$('reportIncome').textContent=money(i);$('reportExpense').textContent=money(e);$('reportBalance').textContent=money(i-e);let catsum={};l.filter(x=>x.type==='expense').forEach(x=>catsum[x.category]=(catsum[x.category]||0)+Number(x.amount));let pairs=Object.entries(catsum).sort((a,b)=>b[1]-a[1]);$('categoryReport').innerHTML=pairs.length?pairs.map(([c,v])=>`<div class="summary-row"><span>${icons[c]||'📌'} ${esc(c)}</span><b>${money(v)} <small style="color:#999;font-weight:500">${e?Math.round(v/e*100):0}%</small></b></div>`).join(''):'<div class="empty">ยังไม่มีข้อมูลรายจ่ายในเดือนนี้</div>'}
@@ -106,9 +134,9 @@ function refreshMonths(){let a=selectedMonth();monthOptions($('monthFilter'),a);
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(p+'Page').classList.add('active');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='records')renderAll();if(p==='report')renderReport()}
 document.querySelectorAll('.navitem').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function setType(t){currentType=t;$('incomeTab').classList.toggle('selected',t==='income');$('expenseTab').classList.toggle('selected',t==='expense');$('formTitle').textContent=t==='income'?'เพิ่มรายรับ':'เพิ่มรายจ่าย';let opts=cats[t];$('category').innerHTML=opts.map(c=>`<option>${c}</option>`).join('')}
-function openForm(t='expense',id=''){ $('entryForm').reset();$('entryId').value='';$('date').value=today();setType(t);if(id){let x=entries.find(x=>x.id===id);if(!x)return;$('entryId').value=x.id;$('amount').value=x.amount;$('title').value=x.title;$('date').value=x.date;$('note').value=x.note||'';setType(x.type);$('category').value=x.category;$('formTitle').textContent='แก้ไขรายการ'}$('modalBack').classList.add('show');setTimeout(()=>$('amount').focus(),150)}
+function openForm(t='expense',id=''){ $('entryForm').reset();$('entryId').value='';$('date').value=today();$('time').value=new Date().toTimeString().slice(0,5);setType(t);if(id){let x=entries.find(x=>x.id===id);if(!x)return;$('entryId').value=x.id;$('amount').value=x.amount;$('title').value=x.title;$('date').value=x.date;$('time').value=x.time||'';$('note').value=x.note||'';setType(x.type);$('category').value=x.category;$('formTitle').textContent='แก้ไขรายการ'}$('modalBack').classList.add('show');setTimeout(()=>$('amount').focus(),150)}
 function closeForm(){$('modalBack').classList.remove('show')}
-$('entryForm').addEventListener('submit',e=>{e.preventDefault();let id=$('entryId').value;let obj={id:id||String(Date.now()),type:currentType,amount:Number($('amount').value),title:$('title').value.trim(),category:$('category').value,date:$('date').value,note:$('note').value.trim()};if(!obj.amount||obj.amount<=0||!obj.title||!obj.date)return;if(id){entries=entries.map(x=>x.id===id?obj:x)}else entries.push(obj);save();closeForm();refreshMonths();render()});
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();let id=$('entryId').value;let obj={id:id||String(Date.now()),type:currentType,amount:Number($('amount').value),title:$('title').value.trim(),category:$('category').value,date:$('date').value,time:$('time').value,note:$('note').value.trim()};if(!obj.amount||obj.amount<=0||!obj.title||!obj.date)return;if(id){entries=entries.map(x=>x.id===id?obj:x)}else entries.push(obj);save();closeForm();refreshMonths();render()});
 function editEntry(id){let x=entries.find(x=>x.id===id);if(x)openForm(x.type,id)}
 function deleteEntry(id){if(confirm('ต้องการลบรายการนี้ใช่ไหม?')){entries=entries.filter(x=>x.id!==id);save();render()}}
 $('monthFilter').addEventListener('change',render);['recordMonth','typeFilter','searchInput'].forEach(id=>$(id).addEventListener('input',renderAll));$('reportMonth').addEventListener('change',renderReport);
